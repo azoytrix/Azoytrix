@@ -578,7 +578,7 @@ export function BumbleModel() {
         gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}
         // pan-y keeps page scrolling working when swiping over the model on phones
         style={{ background: "transparent", touchAction: "pan-y" }}
-        dpr={[1, 1.5]}
+        dpr={[1, 1.25]}
         performance={{ min: 0.5 }}
       >
         <hemisphereLight args={["#ffffff", "#8aa0c8", 1.1]} />

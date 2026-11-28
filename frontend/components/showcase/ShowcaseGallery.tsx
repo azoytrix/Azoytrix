@@ -1,6 +1,13 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import {
+  useMemo,
+  useRef,
+  useState,
+  useEffect,
+  lazy,
+  Suspense,
+} from "react";
 import type { CSSProperties, MouseEvent, ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
 import * as LucideIcons from "lucide-react";
@@ -26,7 +33,6 @@ import {
   X,
 } from "lucide-react";
 
-import ShowcaseScene from "./ShowcaseScene";
 import { showcaseProjects, showcaseCategories } from "@/lib/showcase";
 
 import "./showcase-layout.css"; // replaces showcase-light.css and the old showcase CSS
@@ -87,11 +93,40 @@ function Magnetic({ children }: { children: ReactNode }) {
     </div>
   );
 }
-
+const ShowcaseScene = lazy(() => import("./ShowcaseScene"));
 export default function ShowcaseGallery() {
   const reduce = useReducedMotion();
   const heroRef = useRef<HTMLElement>(null);
+  const sceneRef = useRef<HTMLDivElement>(null);
+  const [sceneReady, setSceneReady] = useState(false);
+    useEffect(() => {
+    const element = sceneRef.current;
+    if (!element) return;
 
+    let loadTimer: ReturnType<typeof setTimeout> | undefined;
+
+    const observer = new IntersectionObserver(
+        ([entry]) => {
+        if (entry.isIntersecting && !sceneReady) {
+            loadTimer = setTimeout(() => {
+            setSceneReady(true);
+            }, 900);
+
+            observer.disconnect();
+        }
+        },
+        {
+        rootMargin: "100px",
+        }
+    );
+
+    observer.observe(element);
+
+    return () => {
+        observer.disconnect();
+        if (loadTimer) clearTimeout(loadTimer);
+    };
+    }, [sceneReady]);
   const [activeCategory, setActiveCategory] = useState("All");
   const [search, setSearch] = useState("");
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
@@ -196,27 +231,21 @@ export default function ShowcaseGallery() {
               engineering can bring to life.
             </motion.p>
 
+            
             <motion.div
-              className="azs-hero__actions"
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, ease: EASE, delay: 0.7 }}
+            ref={sceneRef}
+            className="azs-hero__scene"
+            initial={{ opacity: 0, scale: 0.85 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1.1, ease: EASE, delay: 0.2 }}
             >
-              <motion.a
-                href="#showcase-projects"
-                className="azs-btn"
-                whileHover={{ y: -2 }}
-                whileTap={{ scale: 0.97 }}
-              >
-                Explore our work
-                <ArrowDown size={18} />
-              </motion.a>
-
-              <p className="azs-hero__status">
-                <i />
-                {total} concepts across 10+ industries
-              </p>
+            {sceneReady && (
+                <Suspense fallback={null}>
+                <ShowcaseScene />
+                </Suspense>
+            )}
             </motion.div>
+
           </div>
 
           <div className="azs-hero__orb">
@@ -241,14 +270,16 @@ export default function ShowcaseGallery() {
             </div>
             <div className="azs-orbit azs-orbit--inner" aria-hidden="true" />
 
+            
             <motion.div
-              className="azs-hero__scene"
-              initial={{ opacity: 0, scale: 0.85 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 1.1, ease: EASE, delay: 0.2 }}
+            className="azs-hero__scene"
+            initial={{ opacity: 0, scale: 0.85 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1.1, ease: EASE, delay: 0.2 }}
             >
-              <ShowcaseScene />
+            <ShowcaseScene />
             </motion.div>
+
 
             <p className="azs-hero__hint">Drag to rotate. Press ✦ to scatter it.</p>
           </div>

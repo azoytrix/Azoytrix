@@ -155,9 +155,9 @@ export default function HeroScene() {
     const renderer = new THREE.WebGLRenderer({
       antialias: true,
       alpha: true,
-      powerPreference: "high-performance",
+      powerPreference: "low-power",
     });
-    const PR = Math.min(window.devicePixelRatio || 1, small ? 1.5 : 2);
+    const PR = Math.min(window.devicePixelRatio || 1, 1.5);
     renderer.setPixelRatio(PR);
     renderer.setClearColor(0x000000, 0);
     const cv = renderer.domElement;

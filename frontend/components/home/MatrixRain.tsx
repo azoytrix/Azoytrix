@@ -67,18 +67,32 @@ export default function MatrixRain() {
 
     container.appendChild(canvas);
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+   const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
 
     const w = container.clientWidth;
     const h = container.clientHeight;
 
     // Three.js declarations
-    const renderer = new THREE.WebGLRenderer({
-      canvas,
-      antialias: false,
-      alpha: false,
-      powerPreference: "high-performance",
-    });
+        
+    let renderer: THREE.WebGLRenderer;
+
+    try {
+      renderer = new THREE.WebGLRenderer({
+        canvas,
+        antialias: false,
+        alpha: false,
+        powerPreference: "low-power",
+      });
+    } catch (error) {
+      console.warn(
+        "MatrixRain: WebGL is unavailable. Showing fallback.",
+        error
+      );
+
+      canvas.remove();
+      return;
+    }
+
 
     renderer.setPixelRatio(dpr);
     renderer.setSize(w, h, false);
@@ -323,7 +337,7 @@ export default function MatrixRain() {
 
     // Resize handler
     function resize() {
-      const dpr2 = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr2 = Math.min(window.devicePixelRatio || 1, 1.5);
 
       const w2 = container.clientWidth;
       const h2 = container.clientHeight;

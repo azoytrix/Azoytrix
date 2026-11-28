@@ -5,6 +5,7 @@ import Link from "next/link";
 import dynamic from "next/dynamic";
 import { ArrowUpRight, Mail, MoveUpRight } from "lucide-react";
 import Reveal from "@/components/ui/Reveal";
+import LazyMount from "@/components/ui/LazyMount";
 import { FALLBACK_HOMEPAGE, type CtaContent } from "@/lib/homepage";
 
 const BuildingModel = dynamic(
@@ -99,7 +100,9 @@ export default function CtaStrip({
             <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(34,211,238,0.10),transparent_65%)]" />
 
              <div className="relative mx-auto w-full max-w-[560px]">
-                <BuildingModel />
+                <LazyMount minHeight={540}>
+                  <BuildingModel />
+                </LazyMount>
             </div>
 
             <div className="pointer-events-none absolute bottom-5 right-2 hidden items-center gap-3 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 backdrop-blur-md sm:flex">
