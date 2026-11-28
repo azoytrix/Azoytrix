@@ -231,21 +231,6 @@ export default function ShowcaseGallery() {
               engineering can bring to life.
             </motion.p>
 
-            
-            <motion.div
-            ref={sceneRef}
-            className="azs-hero__scene"
-            initial={{ opacity: 0, scale: 0.85 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1.1, ease: EASE, delay: 0.2 }}
-            >
-            {sceneReady && (
-                <Suspense fallback={null}>
-                <ShowcaseScene />
-                </Suspense>
-            )}
-            </motion.div>
-
           </div>
 
           <div className="azs-hero__orb">
@@ -272,16 +257,21 @@ export default function ShowcaseGallery() {
 
             
             <motion.div
-            className="azs-hero__scene"
-            initial={{ opacity: 0, scale: 0.85 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1.1, ease: EASE, delay: 0.2 }}
-            >
-            <ShowcaseScene />
+                ref={sceneRef}
+                className="azs-hero__scene"
+                initial={{ opacity: 0, scale: 0.85 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 1.1, ease: EASE, delay: 0.2 }}
+                >
+                {sceneReady && (
+                    <Suspense fallback={null}>
+                    <ShowcaseScene />
+                    </Suspense>
+                )}
             </motion.div>
 
 
-            <p className="azs-hero__hint">Drag to rotate. Press ✦ to scatter it.</p>
+            <p className="azs-hero__hint">Drag to rotate. scroll ✦ to scatter it.</p>
           </div>
         </header>
 
