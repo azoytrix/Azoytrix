@@ -366,11 +366,11 @@ export default function BuildingModel() {
             near: 0.1,
             far: 100,
         }}
-        dpr={[1, 1.5]}
+        dpr={[1, 1.25]}
         gl={{
           alpha: true,
           antialias: true,
-          powerPreference: "high-performance",
+          powerPreference: "low-power",
           toneMapping: THREE.ACESFilmicToneMapping,
           toneMappingExposure: 1.1,
         }}

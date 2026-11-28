@@ -313,7 +313,6 @@ function SceneContent({
   );
 }
 
-useGLTF.preload(MODEL_URL);
 
 // Light glass buttons to match the light page theme
 const btn: React.CSSProperties = {
@@ -357,15 +356,15 @@ export default function ShowcaseScene() {
       style={{ position: "relative" }}
       onDoubleClick={resetView}
     >
-      <Canvas
-        camera={{ position: [0, 0, 6], fov: 42 }}
-        dpr={[1, 1.5]}
-        gl={{
-          alpha: true,
-          antialias: true,
-          powerPreference: "high-performance",
-        }}
-      >
+        <Canvas
+            camera={{ position: [0, 0, 6], fov: 42 }}
+            dpr={1}
+            gl={{
+                alpha: true,
+                antialias: false,
+                powerPreference: "low-power",
+            }}
+        >
         <Suspense fallback={null}>
           <SceneContent
             playing={playing}

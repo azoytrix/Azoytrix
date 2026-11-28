@@ -1,6 +1,13 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import {
+  useMemo,
+  useRef,
+  useState,
+  useEffect,
+  lazy,
+  Suspense,
+} from "react";
 import type { CSSProperties, MouseEvent, ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
 import * as LucideIcons from "lucide-react";
@@ -241,14 +248,16 @@ export default function ShowcaseGallery() {
             </div>
             <div className="azs-orbit azs-orbit--inner" aria-hidden="true" />
 
+            
             <motion.div
-              className="azs-hero__scene"
-              initial={{ opacity: 0, scale: 0.85 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 1.1, ease: EASE, delay: 0.2 }}
+            className="azs-hero__scene"
+            initial={{ opacity: 0, scale: 0.85 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1.1, ease: EASE, delay: 0.2 }}
             >
-              <ShowcaseScene />
+            <ShowcaseScene />
             </motion.div>
+
 
             <p className="azs-hero__hint">Drag to rotate. Press ✦ to scatter it.</p>
           </div>
